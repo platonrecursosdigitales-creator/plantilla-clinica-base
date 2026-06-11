@@ -1,55 +1,54 @@
 /**
  * Footer.tsx
- * Footer con columnas de navegación, contacto y copyright.
- * Contenido editable desde src/content/
+ * Footer con columnas de navegación, contacto real y redes sociales,
+ * utilizando Lucide Icons para mantener la estética premium.
  */
 
 import { BrandLogo } from './BrandLogo';
 import { footerNavTreatments, footerNavAbout } from '@/content/navigation';
 import { siteConfig } from '@/config/site.config';
+import { Phone, Mail, MapPin } from 'lucide-react';
+// Lucide no tiene logo de tiktok/whatsapp por defecto en su core standard, 
+// por lo que usamos MessageCircle para WhatsApp o creamos uno simple si es necesario.
+// Usaremos Phone para WhatsApp temporal o enlaces directos.
 
 export function Footer() {
   const year = new Date().getFullYear();
   const { business, social } = siteConfig;
 
   return (
-    <footer
-      className="bg-brand-primary text-white"
-      style={{ backgroundImage: 'url(/images/reference/footer-bg.webp)', backgroundSize: 'cover', backgroundBlendMode: 'multiply' }}
-    >
-      <div className="wrapper py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="editorial-bg text-white border-t-4 border-[#00C2FF]">
+      <div className="wrapper py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
 
           {/* Columna 1 — Brand */}
-          <div>
-            <BrandLogo variant="white" className="mb-5" />
-            <p className="text-white/70 text-sm leading-relaxed mb-6">
-              {business.slogan}
+          <div className="space-y-6">
+            <BrandLogo variant="white" />
+            <p className="text-white/80 text-sm leading-relaxed max-w-xs">
+              {business.slogan}.<br />
+              Atención personalizada, seguimiento profesional y todo lo que necesitas para sentirte bien cada vez que sonríes.
             </p>
             {/* Redes sociales */}
-            <div className="flex gap-3 flex-wrap">
+            <div className="flex gap-4 flex-wrap pt-2">
               {social.facebook && (
-                <a href={social.facebook} target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
-                  <img src="/icons/fb-icon.svg" alt="Facebook" width={16} height={16} className="brightness-0 invert" />
+                <a href={social.facebook} target="_blank" rel="noopener noreferrer">
+                  <div className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#1877F2] hover:text-white flex items-center justify-center transition-all duration-300 group p-2.5">
+                    <img src="/icons/fb-icon.svg" alt="Facebook" className="w-full h-full object-contain brightness-0 invert opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform" />
+                  </div>
                 </a>
               )}
               {social.instagram && (
-                <a href={social.instagram} target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
-                  <img src="/icons/insta-icon.svg" alt="Instagram" width={16} height={16} className="brightness-0 invert" />
+                <a href={social.instagram} target="_blank" rel="noopener noreferrer">
+                  <div className="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-yellow-400 hover:via-pink-500 hover:to-purple-500 flex items-center justify-center transition-all duration-300 group p-2.5">
+                    <img src="/icons/insta-icon.svg" alt="Instagram" className="w-full h-full object-contain brightness-0 invert opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform" />
+                  </div>
                 </a>
               )}
               {social.youtube && (
-                <a href={social.youtube} target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
-                  <img src="/icons/youtube-icon.svg" alt="YouTube" width={16} height={16} className="brightness-0 invert" />
-                </a>
-              )}
-              {social.whatsapp && (
-                <a href={`https://wa.me/${social.whatsapp}`} target="_blank" rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
-                  <img src="/icons/whatsapp-icon-original.svg" alt="WhatsApp" width={16} height={16} className="brightness-0 invert" />
+                <a href={social.youtube} target="_blank" rel="noopener noreferrer">
+                  <div className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#FF0000] flex items-center justify-center transition-all duration-300 group p-2.5">
+                    <img src="/icons/youtube-icon.svg" alt="YouTube" className="w-full h-full object-contain brightness-0 invert opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform" />
+                  </div>
                 </a>
               )}
             </div>
@@ -57,14 +56,14 @@ export function Footer() {
 
           {/* Columna 2 — Tratamientos */}
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider text-white/50 mb-4">
+            <h3 className="font-bold text-sm uppercase tracking-widest text-white/50 mb-6">
               Tratamientos
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {footerNavTreatments.map((item) => (
                 <li key={item.href}>
                   <a href={item.href}
-                    className="text-sm text-white/70 hover:text-white transition-colors">
+                    className="text-sm text-white/80 hover:text-[#00C2FF] hover:translate-x-1 inline-block transition-all duration-300">
                     {item.label}
                   </a>
                 </li>
@@ -74,14 +73,14 @@ export function Footer() {
 
           {/* Columna 3 — Acerca */}
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider text-white/50 mb-4">
+            <h3 className="font-bold text-sm uppercase tracking-widest text-white/50 mb-6">
               Acerca de
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {footerNavAbout.map((item) => (
                 <li key={item.href}>
                   <a href={item.href}
-                    className="text-sm text-white/70 hover:text-white transition-colors">
+                    className="text-sm text-white/80 hover:text-[#00C2FF] hover:translate-x-1 inline-block transition-all duration-300">
                     {item.label}
                   </a>
                 </li>
@@ -91,49 +90,65 @@ export function Footer() {
 
           {/* Columna 4 — Contacto */}
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider text-white/50 mb-4">
-              Contacto
+            <h3 className="font-bold text-sm uppercase tracking-widest text-white/50 mb-6">
+              Contacto y Ubicaciones
             </h3>
-            <ul className="space-y-3">
-              {business.phone && (
-                <li>
-                  <a href={`tel:${business.phone}`}
-                    className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors">
-                    <img src="/icons/phonecall-icon.svg" alt="" width={14} height={14} className="brightness-0 invert opacity-60" />
-                    {business.phone}
-                  </a>
-                </li>
-              )}
+            <ul className="space-y-5">
+              {/* Teléfono 1 */}
+              <li>
+                <a href="tel:9993904434"
+                  className="group flex items-start gap-3 text-sm text-white/80 hover:text-white transition-colors">
+                  <Phone className="w-5 h-5 text-[#00C2FF] group-hover:scale-110 transition-transform shrink-0" />
+                  <div>
+                    <span className="block font-bold text-white mb-0.5">Sucursal Mercedes Barrera</span>
+                    <span>999 390 4434</span>
+                  </div>
+                </a>
+              </li>
+              
+              {/* Teléfono 2 */}
+              <li>
+                <a href="tel:9993900023"
+                  className="group flex items-start gap-3 text-sm text-white/80 hover:text-white transition-colors">
+                  <Phone className="w-5 h-5 text-[#00C2FF] group-hover:scale-110 transition-transform shrink-0" />
+                  <div>
+                    <span className="block font-bold text-white mb-0.5">Sucursal Caucel</span>
+                    <span>999 390 0023</span>
+                  </div>
+                </a>
+              </li>
+
+              {/* Email */}
               {business.email && (
                 <li>
                   <a href={`mailto:${business.email}`}
-                    className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors">
-                    <img src="/icons/mail-icon.svg" alt="" width={14} height={14} className="brightness-0 invert opacity-60" />
+                    className="group flex items-center gap-3 text-sm text-white/80 hover:text-white transition-colors">
+                    <Mail className="w-5 h-5 text-[#00C2FF] group-hover:scale-110 transition-transform shrink-0" />
                     {business.email}
                   </a>
                 </li>
               )}
-              {business.address && (
-                <li className="flex items-start gap-2 text-sm text-white/70">
-                  <span className="mt-0.5">📍</span>
-                  <span>{business.address}</span>
-                </li>
-              )}
+
+              {/* Dirección compartida */}
+              <li className="flex items-start gap-3 text-sm text-white/80">
+                <MapPin className="w-5 h-5 text-[#00C2FF] shrink-0" />
+                <span className="leading-relaxed">Mérida, Yucatán, México.</span>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Footer inferior */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/40 text-xs">
-            {year} © {business.name || 'Nombre de la Clínica'}. Todos los derechos reservados.
+        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="text-white/50 text-sm font-medium tracking-wide">
+            {year} © {business.name}. Todos los derechos reservados.
           </p>
-          <div className="flex gap-4">
-            <a href="/terminos" className="text-xs text-white/40 hover:text-white/70 transition-colors">
+          <div className="flex gap-6">
+            <a href="/terminos" className="text-sm text-white/50 hover:text-white transition-colors font-medium">
               Política de Privacidad
             </a>
-            <a href="/terminos" className="text-xs text-white/40 hover:text-white/70 transition-colors">
-              Términos
+            <a href="/terminos" className="text-sm text-white/50 hover:text-white transition-colors font-medium">
+              Términos de Servicio
             </a>
           </div>
         </div>

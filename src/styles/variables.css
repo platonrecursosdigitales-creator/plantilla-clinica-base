@@ -1,40 +1,36 @@
 /*
  * variables.css
- * Tokens de diseño centralizados
- * STATUS: temporary_reference_palette_replace_before_production
- *
- * Paleta extraída del sitio original laclinicadental.org
- * (auditoría realizada 2026-06-11)
- * Colores primarios detectados: azul #1e3a5f, blanco #ffffff, acento #8bbdec
- * Reemplazar toda la paleta antes de producción comercial.
+ * Tokens de diseño centralizados - SMILE UP BRANDING
  */
 
 :root {
-  /* ── Colores de marca (TEMPORAL - extraído del original) ─────────── */
-  --color-brand-primary:    #1e3a5f;    /* Azul oscuro principal */
-  --color-brand-secondary:  #2b5fa5;    /* Azul medio */
-  --color-brand-accent:     #8bbdec;    /* Azul claro / acento */
-  --color-brand-background: #ffffff;    /* Blanco base */
-  --color-brand-surface:    #f4f8fd;    /* Fondo suave azulado */
-  --color-brand-text:       #1a1a2e;    /* Texto principal oscuro */
-  --color-brand-muted:      #6b7280;    /* Texto secundario */
-  --color-brand-green:      #25d366;    /* WhatsApp */
-  --color-brand-highlight:  #e14bec;    /* Acento magenta del CTA */
+  /* ── Colores de marca Smile Up ─────────── */
+  --smile-primary: #0237F5;
+  --smile-deep-blue: #0132AC;
+  --smile-dark-blue: #032A90;
+  --smile-cyan: #00B4FF;
+  --smile-white: #FFFFFF;
+  --smile-light-blue: #C6DDFD;
+  --smile-medium-blue: #3C7AF5;
+  --smile-pink: #FC90DC;
+  --smile-red: #FC1C00;
 
   /* ── Tipografía ──────────────────────────────────────────────────── */
-  --font-heading: 'Inter', system-ui, sans-serif;
-  --font-body:    'Inter', system-ui, sans-serif;
+  --smile-font: "Montserrat", Arial, sans-serif;
+  --font-heading: var(--smile-font);
+  --font-body: var(--smile-font);
 
   /* ── Radio de bordes ─────────────────────────────────────────────── */
   --radius-sm:  0.75rem;    /* 12px */
   --radius-md:  1.25rem;    /* 20px */
   --radius-lg:  2rem;       /* 32px */
-  --radius-full: 999px;
+  --radius-card: 28px;
+  --radius-pill: 999px;
 
   /* ── Sombras ─────────────────────────────────────────────────────── */
   --shadow-soft:   0 20px 60px rgb(0 0 0 / 0.08);
   --shadow-medium: 0 10px 30px rgb(0 0 0 / 0.12);
-  --shadow-card:   0 4px 20px rgb(30 58 95 / 0.10);
+  --shadow-card:   0 4px 20px rgb(2 55 245 / 0.10); /* Ajustado a primary */
 
   /* ── Duraciones de animación ─────────────────────────────────────── */
   --duration-fast:   180ms;
@@ -42,7 +38,8 @@
   --duration-slow:   700ms;
 
   /* ── Espaciado base ──────────────────────────────────────────────── */
-  --wrapper-max:    1280px;
+  --content-max:    1240px;
+  --wrapper-max:    var(--content-max);
   --wrapper-pad:    clamp(1rem, 5vw, 5rem);
   --section-pad-y:  clamp(3rem, 8vw, 7rem);
 }

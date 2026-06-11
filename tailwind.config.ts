@@ -7,27 +7,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          primary:    'var(--color-brand-primary)',
-          secondary:  'var(--color-brand-secondary)',
-          accent:     'var(--color-brand-accent)',
-          background: 'var(--color-brand-background)',
-          surface:    'var(--color-brand-surface)',
-          text:       'var(--color-brand-text)',
-          muted:      'var(--color-brand-muted)',
+        smile: {
+          primary: 'var(--smile-primary)',
+          'deep-blue': 'var(--smile-deep-blue)',
+          'dark-blue': 'var(--smile-dark-blue)',
+          cyan: 'var(--smile-cyan)',
+          white: 'var(--smile-white)',
+          'light-blue': 'var(--smile-light-blue)',
+          'medium-blue': 'var(--smile-medium-blue)',
+          pink: 'var(--smile-pink)',
+          red: 'var(--smile-red)',
         },
       },
       fontFamily: {
+        sans: ['var(--smile-font)', 'system-ui', 'sans-serif'],
         heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
-        body:    ['var(--font-body)',    'system-ui', 'sans-serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         sm: 'var(--radius-sm)',
         md: 'var(--radius-md)',
         lg: 'var(--radius-lg)',
+        card: 'var(--radius-card)',
+        pill: 'var(--radius-pill)',
       },
       boxShadow: {
         soft: 'var(--shadow-soft)',
+        card: 'var(--shadow-card)',
       },
       transitionDuration: {
         fast:   'var(--duration-fast)',

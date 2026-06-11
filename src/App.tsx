@@ -9,9 +9,11 @@ import { Panel } from '@/pages/Panel';
 
 export function App() {
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      <Header />
-      <main className="flex-grow">
+    <div className="dental-layout bg-white text-smile-dark-blue">
+      <div style={{ gridArea: 'header' }}>
+        <Header />
+      </div>
+      <main style={{ gridArea: 'main' }} className="w-full">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/nosotros" element={<About />} />
@@ -20,7 +22,9 @@ export function App() {
           <Route path="/panel/*" element={<Panel />} />
         </Routes>
       </main>
-      <Footer />
+      <div style={{ gridArea: 'footer' }}>
+        <Footer />
+      </div>
     </div>
   );
 }

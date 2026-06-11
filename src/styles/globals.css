@@ -3,6 +3,8 @@
  * Estilos globales del proyecto
  */
 
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
 @import './variables.css';
 @import './animations.css';
 @import './legacy-special.css';
@@ -25,8 +27,8 @@
 
   body {
     font-family: var(--font-body);
-    color: var(--color-brand-text);
-    background-color: var(--color-brand-background);
+    color: var(--smile-dark-blue);
+    background-color: var(--smile-white);
     line-height: 1.6;
     margin: 0;
     padding: 0;
@@ -39,7 +41,7 @@
     font-family: var(--font-heading);
     line-height: 1.15;
     font-weight: 700;
-    color: var(--color-brand-text);
+    color: var(--smile-dark-blue);
   }
 
   img {
@@ -59,15 +61,15 @@
   }
 
   ::selection {
-    background-color: var(--color-brand-accent);
-    color: var(--color-brand-background);
+    background-color: var(--smile-primary);
+    color: var(--smile-white);
   }
 }
 
 /* ── Utilidades globales ─────────────────────────────────────────────── */
 @layer utilities {
   .wrapper {
-    max-width: var(--wrapper-max);
+    max-width: var(--content-max);
     margin-inline: auto;
     padding-inline: var(--wrapper-pad);
   }
@@ -86,5 +88,43 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+  }
+
+  .hero-bg {
+    background: linear-gradient(135deg, #fff 0%, #F4F8FF 55%, #C6DDFD 100%);
+  }
+
+  .editorial-bg {
+    background-color: var(--smile-deep-blue);
+    background-image: url('/assets/fondo.jpeg');
+    background-size: cover;
+    background-blend-mode: multiply;
+  }
+
+  .photo-blue {
+    filter: grayscale(100%) contrast(110%);
+    mix-blend-mode: luminosity;
+  }
+
+  .dental-layout {
+    display: grid;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+  }
+
+  @media (min-width: 1024px) {
+    .dental-layout {
+      /* In a larger screen we could use a sidebar, but following the standard full-width layout first, 
+         we will just keep it stacked unless a sidebar is specifically needed by the components. */
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      grid-template-columns: 0px 1fr; /* Set to 0 if no sidebar, change if sidebar is added */
+    }
   }
 }

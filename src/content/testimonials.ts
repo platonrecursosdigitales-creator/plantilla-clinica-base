@@ -17,41 +17,10 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [
   {
     id:        't1',
-    name:      'María García',
-    location:  'Ciudad de México',
-    treatment: 'Implantes Dentales',
-    text:      'Excelente atención desde el primer momento. El tratamiento fue muy profesional y los resultados superaron mis expectativas. Totalmente recomendado.',
+    name:      'Aldo Galicia',
+    location:  'Mérida, Yucatán',
+    treatment: 'Valoración inicial',
+    text:      'Mi experiencia con la Dra. Marjorie ha sido excepcional. Desde el primer momento recibí un trato amable, me explicó todo muy claro y resolvió todas mis dudas. El consultorio está impecable y se nota que utilizan tecnología moderna.',
     rating:    5,
-  },
-  {
-    id:        't2',
-    name:      'Carlos Rodríguez',
-    location:  'Monterrey',
-    treatment: 'Diseño de Sonrisa',
-    text:      'Quedé muy satisfecho con mi diseño de sonrisa. El equipo fue muy amable y me explicaron cada paso del proceso. El resultado es increíble.',
-    rating:    5,
-  },
-  {
-    id:        't3',
-    name:      'Ana Martínez',
-    location:  'Guadalajara',
-    treatment: 'Ortodoncia con Alineadores',
-    text:      'Llevé el tratamiento de ortodoncia con alineadores y fue una experiencia muy cómoda. En menos tiempo del esperado logré los resultados que quería.',
-    rating:    5,
-  },
-  {
-    id:        't4',
-    name:      'Roberto López',
-    treatment: 'Blanqueamiento Dental',
-    text:      'El blanqueamiento fue rápido, sin dolor y el resultado fue notablemente mejor. El equipo es muy profesional y atento.',
-    rating:    5,
-  },
-  {
-    id:        't5',
-    name:      'Laura Sánchez',
-    location:  'CDMX',
-    treatment: 'Carillas de Porcelana',
-    text:      'Mis carillas de porcelana cambiaron por completo mi sonrisa. El proceso fue más sencillo de lo que esperaba y el resultado natural es perfecto.',
-    rating:    5,
-  },
+  }
 ];
