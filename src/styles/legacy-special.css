@@ -1,0 +1,265 @@
+/*
+ * legacy-special.css
+ * CSS especializado para efectos que no se expresan bien con Tailwind.
+ *
+ * Regla: cada bloque debe indicar:
+ *  - Componente que lo usa
+ *  - Motivo de estar aquí
+ *  - Si debe migrarse después
+ *
+ * NO usar como basurero. Solo CSS justificado.
+ */
+
+/* ─────────────────────────────────────────────────────────────────────
+ * HERO — Comparador antes/después
+ * Componente: BeforeAfterSlider.tsx
+ * Motivo: clip-path y posicionamiento absoluto no triviales en Tailwind
+ * Migrar: mantener aquí, es CSS especializado real
+ * ───────────────────────────────────────────────────────────────────── */
+
+.ba-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  user-select: none;
+  touch-action: none;
+}
+
+.ba-slider__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ba-slider__after {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.ba-slider__before {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ba-slider__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: white;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transform: translateX(-50%);
+}
+
+.ba-slider__handle-circle {
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * HEADER — Gradiente del nav sticky
+ * Componente: Header.tsx
+ * Motivo: gradiente backdrop-filter no soportado directamente en Tailwind v3
+ * Migrar: puede moverse a Tailwind v3 con arbitrary values si conviene
+ * ───────────────────────────────────────────────────────────────────── */
+
+.header-scrolled {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 30px rgb(30 58 95 / 0.10);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * HERO — Forma decorativa ondulada inferior
+ * Componente: HeroSection.tsx
+ * Motivo: clip-path personalizado
+ * Migrar: mantener aquí
+ * ───────────────────────────────────────────────────────────────────── */
+
+.hero-wave {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.hero-wave svg {
+  display: block;
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * BOTÓN CTA — Efecto glow pulsante
+ * Componente: Button.tsx (variante primary)
+ * Motivo: animación keyframe pulseGlow definida en animations.css
+ * Migrar: mantener aquí
+ * ───────────────────────────────────────────────────────────────────── */
+
+.btn-cta-pulse {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * MENÚ MÓVIL — Overlay y slide
+ * Componente: MobileMenu.tsx
+ * Motivo: transform fuera de viewport no trivial con Tailwind solo
+ * Migrar: mantener aquí
+ * ───────────────────────────────────────────────────────────────────── */
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) ease;
+}
+
+.mobile-menu-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobile-menu-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(380px, 92vw);
+  background: white;
+  z-index: 50;
+  transform: translateX(100%);
+  transition: transform var(--duration-normal) cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  box-shadow: -10px 0 40px rgb(0 0 0 / 0.15);
+}
+
+.mobile-menu-panel.open {
+  transform: translateX(0);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * TARJETAS DE SERVICIO — Efecto hover con imagen
+ * Componente: TreatmentsSection.tsx > Card
+ * Motivo: pseudo-overlay con ::before
+ * Migrar: mantener aquí
+ * ───────────────────────────────────────────────────────────────────── */
+
+.service-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgb(30 58 95 / 0.85) 100%
+  );
+  z-index: 1;
+  transition: background var(--duration-normal) ease;
+}
+
+.service-card:hover::before {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(30 58 95 / 0.92) 100%
+  );
+}
+
+.service-card__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  z-index: 2;
+  color: white;
+  transform: translateY(4px);
+  transition: transform var(--duration-normal) ease;
+}
+
+.service-card:hover .service-card__content {
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * SECTION DECORATORS — Labels flotantes
+ * Componente: Varias secciones
+ * Motivo: posicionamiento absoluto de elementos decorativos SVG
+ * Migrar: mantener aquí
+ * ───────────────────────────────────────────────────────────────────── */
+
+.section-decorator {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * CUSTOM SCROLLBAR
+ * Global
+ * Motivo: estética del proyecto
+ * Migrar: mantener aquí
+ * ───────────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-accent);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-secondary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * PANEL PRIVADO — Dashboard
+ * Componente: PanelDashboardPage.tsx
+ * Motivo: gradiente de fondo especial del panel
+ * Migrar: mantener aquí
+ * ───────────────────────────────────────────────────────────────────── */
+
+.panel-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f4f8fd 0%, #e8f0fe 50%, #f4f8fd 100%);
+}
+
+.panel-card {
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgb(139 189 236 / 0.2);
+}

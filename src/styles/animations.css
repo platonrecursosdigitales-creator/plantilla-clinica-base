@@ -1,0 +1,155 @@
+/*
+ * animations.css
+ * Animaciones CSS del proyecto.
+ * Usa Intersection Observer en useScrollAnimation.ts para activarlas.
+ *
+ * Estructura:
+ *  1. Keyframes definidos
+ *  2. Clases de animación base (estado inicial)
+ *  3. Clases activas (cuando el observer las detecta)
+ *  4. Hover effects
+ *  5. Respeto a prefers-reduced-motion
+ */
+
+/* ── 1. Keyframes ────────────────────────────────────────────────────── */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(139 189 236 / 0.4); }
+  50%       { box-shadow: 0 0 0 12px rgb(139 189 236 / 0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── 2. Estado inicial (invisible, lista para animar) ────────────────── */
+
+.anim-fade-up,
+.anim-fade-in,
+.anim-slide-left,
+.anim-slide-right,
+.anim-scale-in {
+  opacity: 0;
+  transition:
+    opacity var(--duration-slow) ease,
+    transform var(--duration-slow) ease;
+}
+
+.anim-fade-up    { transform: translateY(30px); }
+.anim-fade-in    { /* solo opacity */ }
+.anim-slide-left  { transform: translateX(-40px); }
+.anim-slide-right { transform: translateX(40px); }
+.anim-scale-in   { transform: scale(0.92); }
+
+/* Delay helpers */
+.anim-delay-100 { transition-delay: 100ms; }
+.anim-delay-200 { transition-delay: 200ms; }
+.anim-delay-300 { transition-delay: 300ms; }
+.anim-delay-400 { transition-delay: 400ms; }
+.anim-delay-500 { transition-delay: 500ms; }
+
+/* ── 3. Clase activa (añadida por useScrollAnimation.ts) ─────────────── */
+
+.anim-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ── 4. Hover effects ────────────────────────────────────────────────── */
+
+.hover-lift {
+  transition: transform var(--duration-normal) ease, box-shadow var(--duration-normal) ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+.hover-scale {
+  transition: transform var(--duration-fast) ease;
+}
+.hover-scale:hover {
+  transform: scale(1.04);
+}
+
+/* ── 5. Floating decoration ──────────────────────────────────────────── */
+.float-slow {
+  animation: float 4s ease-in-out infinite;
+}
+.float-medium {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ── 6. Prefers Reduced Motion ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-fade-in,
+  .anim-slide-left,
+  .anim-slide-right,
+  .anim-scale-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hover-lift:hover,
+  .hover-scale:hover {
+    transform: none;
+  }
+
+  .float-slow,
+  .float-medium {
+    animation: none;
+  }
+}
